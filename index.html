@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mayank Kumar Yadav — Mechanical Engineering Portfolio</title>
+  <meta name="claude:search" content="A personal portfolio website for a first-year mechanical engineering student. It opens with a multilingual hello greeting and a curtain reveal, then a hero that says Hi, I'm Mayank Kumar Yadav beside a tilting glass student ID card, over a slow aurora-like 3D background with twinkling stars, followed by an animated showcase of Arduino sensor projects with photos and videos. Midnight navy with peach-coral and sky-blue accents, elegant serif type." />
+  <meta name="description" content="Portfolio of Mayank Kumar Yadav, first-year Mechanical Engineering student at Manav Rachna University." />
+  <meta name="theme-color" content="#070b16" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23070b16'/%3E%3Ctext x='50' y='68' font-family='Georgia,serif' font-style='italic' font-size='52' text-anchor='middle' fill='%23ff9f7a'%3EM%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="is-loading">
+
+  <!-- ===== OPENING ===== -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <svg class="loader__curve" viewBox="0 0 1000 100" preserveAspectRatio="none">
+      <path id="loaderPath" d="M0 0 L1000 0 L1000 0 Q500 0 0 0 Z" />
+    </svg>
+    <div class="loader__inner">
+      <p class="loader__word"><span class="loader__dot"></span><span id="loaderWord">Hello</span></p>
+    </div>
+    <div class="loader__foot">
+      <span>Mayank Kumar Yadav — Portfolio</span>
+      <span><b id="loaderCount">0</b>%</span>
+    </div>
+    <div class="loader__bar"><span id="loaderBar"></span></div>
+  </div>
+
+  <!-- ===== BACKGROUND ===== -->
+  <canvas id="bg3d" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- cursor -->
+  <div class="cursor" id="cursor" aria-hidden="true"><span id="cursorLabel">View</span></div>
+
+  <!-- progress -->
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+  <!-- ===== NAV ===== -->
+  <header class="nav" id="nav">
+    <a href="#top" class="nav__logo" aria-label="Back to top">Mayank<em>Yadav</em></a>
+    <nav class="nav__links">
+      <a href="#about" data-magnetic>About</a>
+      <a href="#skills" data-magnetic>Skills</a>
+      <a href="#projects" data-magnetic>Work</a>
+      <a href="#contact" class="nav__cta" data-magnetic>Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+      <div class="hero__text">
+        <p class="hero__hi"><span class="mask"><span class="hi-line">Hi, I'm</span></span></p>
+        <h1 class="hero__name">
+          <span class="mask"><span class="name-line">Mayank</span></span>
+          <span class="mask"><span class="name-line name-line--italic">Kumar Yadav</span></span>
+        </h1>
+        <p class="hero__lead fade-up">
+          <strong>Mechanical Engineering</strong> student at Manav Rachna University who learns by building —
+          wiring sensors, writing code and turning small ideas into working prototypes.
+        </p>
+        <div class="hero__meta fade-up">
+          <div><span>Roll No.</span><b>2K26MEU01SN020</b></div>
+          <div><span>Program</span><b>B.Tech · Year 1</b></div>
+          <div class="hero__status"><i></i>Open to learn &amp; build</div>
+        </div>
+        <div class="hero__cta fade-up">
+          <a href="#projects" class="btn btn--gold" data-magnetic><span>See my work</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="#about" class="btn btn--line" data-magnetic><span>About me</span></a>
+        </div>
+      </div>
+
+      <div class="hero__visual">
+        <div class="idwrap" id="idwrap">
+          <div class="idwrap__glow"></div>
+          <article class="idcard" id="idcard" aria-label="Student details">
+            <div class="idcard__sheen"></div>
+            <header class="idcard__top">
+              <span class="idcard__uni">Manav Rachna University</span>
+              <span class="idcard__type">Student ID</span>
+            </header>
+            <div class="idcard__main">
+              <div class="idcard__avatar" aria-hidden="true"><span>MKY</span></div>
+              <div class="idcard__who">
+                <span class="idcard__label">Name</span>
+                <h2 class="idcard__name">Mayank <em>Kumar Yadav</em></h2>
+              </div>
+            </div>
+            <dl class="idcard__grid">
+              <div><dt>Roll No.</dt><dd class="mono">2K26MEU01SN020</dd></div>
+              <div><dt>Program</dt><dd>B.Tech</dd></div>
+              <div><dt>Branch</dt><dd>Mechanical Engg.</dd></div>
+              <div><dt>Year</dt><dd>1st Year</dd></div>
+            </dl>
+            <footer class="idcard__foot">
+              <div class="idcard__chip" aria-hidden="true"></div>
+              <div class="idcard__code" aria-hidden="true"></div>
+            </footer>
+          </article>
+          <div class="idwrap__chip idwrap__chip--a"><b>6</b> builds</div>
+          <div class="idwrap__chip idwrap__chip--b">Arduino · Sensors</div>
+        </div>
+      </div>
+
+      <a href="#about" class="hero__scroll" aria-label="Scroll down"><span></span></a>
+    </section>
+
+    <!-- ===== MARQUEE ===== -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track" id="ticker">
+        <span>Mechanical Engineering</span><i>✦</i><span class="it">Arduino</span><i>✦</i><span>Sensors</span><i>✦</i><span class="it">Prototyping</span><i>✦</i><span>App Inventor</span><i>✦</i>
+        <span>Mechanical Engineering</span><i>✦</i><span class="it">Arduino</span><i>✦</i><span>Sensors</span><i>✦</i><span class="it">Prototyping</span><i>✦</i><span>App Inventor</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- ===== ABOUT ===== -->
+    <section class="section about" id="about">
+      <p class="eyebrow fade-up">About</p>
+      <p class="about__big" data-words>
+        Show me a machine and my first question is "how does this actually work?" I'm Mayank, a first-year
+        Mechanical Engineering student who learns best with a breadboard in front of me — connecting sensors,
+        writing a few lines of code and watching an idea switch on for the first time. Every small build teaches
+        me something the textbook doesn't.
+      </p>
+      <div class="about__stats">
+        <div class="stat fade-up"><b data-count="1">0</b><span>Year in Mechanical<br />Engineering</span></div>
+        <div class="stat fade-up"><b data-count="6">0</b><span>Builds<br />documented</span></div>
+        <div class="stat fade-up"><b data-count="3">0</b><span>Sensor<br />experiments</span></div>
+      </div>
+    </section>
+
+    <!-- ===== SKILLS ===== -->
+    <section class="section skills" id="skills">
+      <div class="head">
+        <p class="eyebrow fade-up">Skills</p>
+        <h2 class="title"><span class="mask"><span class="title-line">What I work <em>with</em></span></span></h2>
+      </div>
+      <ul class="skills__list">
+        <li class="skill fade-up"><span class="skill__n">01</span><h3>Arduino UNO</h3><p>Pin I/O, PWM, analog inputs and timing.</p></li>
+        <li class="skill fade-up"><span class="skill__n">02</span><h3>Arduino C / C++</h3><p>Sketches in the Arduino IDE, Serial Monitor debugging.</p></li>
+        <li class="skill fade-up"><span class="skill__n">03</span><h3>Ultrasonic sensing</h3><p>HC-SR04 echo timing → distance, threshold triggers.</p></li>
+        <li class="skill fade-up"><span class="skill__n">04</span><h3>Analog input</h3><p>Potentiometers, analogRead() and map().</p></li>
+        <li class="skill fade-up"><span class="skill__n">05</span><h3>Breadboarding</h3><p>LEDs, resistors and clean jumper-wire circuits.</p></li>
+        <li class="skill fade-up"><span class="skill__n">06</span><h3>MIT App Inventor</h3><p>Block-based Android apps with simple logic.</p></li>
+      </ul>
+    </section>
+
+    <!-- ===== PROJECTS ===== -->
+    <section class="section projects" id="projects">
+      <div class="head">
+        <p class="eyebrow fade-up">Selected work</p>
+        <h2 class="title"><span class="mask"><span class="title-line">Things I've <em>built</em></span></span></h2>
+        <p class="head__sub fade-up">Tap any project to open its photos &amp; videos.</p>
+      </div>
+      <div class="project-list" id="projectList"></div>
+    </section>
+
+    <!-- ===== GALLERY ===== -->
+    <section class="bench" aria-label="Workbench photos">
+      <div class="bench__track" id="benchTrack"></div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section class="section contact" id="contact">
+      <p class="eyebrow fade-up">Contact</p>
+      <h2 class="contact__big">
+        <span class="mask"><span class="title-line">Let's build</span></span>
+        <span class="mask"><span class="title-line"><em>something</em> together.</span></span>
+      </h2>
+      <div class="contact__card fade-up">
+        <div><span>Name</span><p>Mayank Kumar Yadav</p></div>
+        <div><span>Program</span><p>B.Tech Mechanical Engineering, 1st Year</p></div>
+        <div><span>University</span><p>Manav Rachna University</p></div>
+        <div><span>Roll No.</span><p>2K26MEU01SN020</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© <span id="year"></span> Mayank Kumar Yadav</span>
+    <span class="footer__mid">Crafted with curiosity</span>
+    <a href="#top" data-magnetic>Back to top ↑</a>
+  </footer>
+
+  <!-- ===== LIGHTBOX ===== -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Project media" hidden>
+    <button class="lightbox__close" id="lbClose" aria-label="Close">✕</button>
+    <button class="lightbox__nav lightbox__nav--prev" id="lbPrev" aria-label="Previous">←</button>
+    <div class="lightbox__stage" id="lbStage"></div>
+    <button class="lightbox__nav lightbox__nav--next" id="lbNext" aria-label="Next">→</button>
+    <div class="lightbox__info"><span id="lbCount"></span><span id="lbTitle"></span></div>
+  </div>
+
+  <script src="js/vendor/gsap.min.js"></script>
+  <script src="js/vendor/ScrollTrigger.min.js"></script>
+  <script src="js/vendor/lenis.min.js"></script>
+  <script type="importmap">{ "imports": { "three": "./js/vendor/three.module.min.js" } }</script>
+  <script type="module" src="js/bg3d.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
